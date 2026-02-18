@@ -1,28 +1,36 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package lab6u1misionesespaciales;
 
 /**
+ * Clase que representa una misión de colonización.
+ *
+ * Hereda de MisionesEspaciales y agrega el atributo número de colonos, el cual
+ * influye en el costo total.
+ *
+ * Implementa la interfaz Autoreparable, lo que significa que esta misión puede
+ * realizar autoreparaciones, pero no transmite datos.
  *
  * @author Leonardo
  */
 public class MisionColonizacion extends MisionesEspaciales implements Autoreparable {
 
+    // Número de colonos que participarán en la misión
     private int numColonos;
 
+    // Constructor que inicializa los datos generales y el número de colonos
     public MisionColonizacion(String nombre, double duracionDias, double distanciaKm, String destino, int numColonos) {
         super(nombre, duracionDias, distanciaKm, destino);
         this.numColonos = numColonos;
     }
 
+    // Calcula el costo total considerando:
+    // costo base (distancia + duración) más el costo por cada colono
     @Override
     public double calcularCostoOperacion() {
-        double costo = (duracionDias * 500000) + (distanciaKm * 100000);
+        double costo = (getDuracionDias() * 500000) + (getDistanciaKm() * 100000);
         return (numColonos * 100000) + costo;
     }
 
+    // Muestra la información completa de la misión
     @Override
     public void mostrarDetalles() {
         System.out.println("Costo total de la mision: " + calcularCostoOperacion());
@@ -34,9 +42,9 @@ public class MisionColonizacion extends MisionesEspaciales implements Autorepara
         System.out.println("Autoreparacion: " + ejecutarAutoreparacion());
     }
 
+    // Implementación del comportamiento de autoreparación
     @Override
     public String ejecutarAutoreparacion() {
         return "Efectua Autoreparacion";
     }
-
 }

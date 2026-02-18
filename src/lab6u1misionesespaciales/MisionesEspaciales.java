@@ -1,20 +1,21 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package lab6u1misionesespaciales;
 
 /**
+ * Clase abstracta que representa una misión espacial general. Contiene los
+ * atributos y comportamientos comunes a todas las misiones. No puede ser
+ * instanciada directamente.
  *
  * @author Leonardo
  */
 public abstract class MisionesEspaciales {
 
+    // Atributos comunes a todas las misiones
     private String nombre;
-    double duracionDias;
-    double distanciaKm;
+    private double duracionDias;
+    private double distanciaKm;
     private String destino;
 
+    // Constructor que inicializa los datos básicos de la misión
     public MisionesEspaciales(String nombre, double duracionDias, double distanciaKm, String destino) {
         this.nombre = nombre;
         this.duracionDias = duracionDias;
@@ -22,18 +23,23 @@ public abstract class MisionesEspaciales {
         this.destino = destino;
     }
 
+    // Métodos abstractos que obligan a las subclases
+    // a definir su propia forma de calcular costo y mostrar detalles
     public abstract double calcularCostoOperacion();
-    
+
     public abstract void mostrarDetalles();
-    
+
+    // Métodos comunes para todas las misiones
+    // Muestran mensajes de inicio y finalización
     public void iniciarMision() {
         System.out.println("La mision: " + getNombre() + " con destino a " + getDestino() + " ha sido iniciada.");
     }
-    
+
     public void finalizarMision() {
         System.out.println("La mision: " + getNombre() + " ha sido finalizada.");
     }
 
+    // Métodos getter y setter para acceder y modificar los atributos
     /**
      * @return the nombre
      */

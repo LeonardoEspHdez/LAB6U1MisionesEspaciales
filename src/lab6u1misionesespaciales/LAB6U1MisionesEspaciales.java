@@ -1,12 +1,10 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
- */
 package lab6u1misionesespaciales;
 
 import java.util.ArrayList;
 
 /**
+ * Clase principal del sistema de gestión de misiones espaciales. Aquí se prueba
+ * el uso de herencia, polimorfismo y enlace dinámico.
  *
  * @author Leonardo
  */
@@ -16,6 +14,7 @@ public class LAB6U1MisionesEspaciales {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
+        
         // Crea una colección ArrayList<MisionEspacial>
         ArrayList<MisionesEspaciales> misiones = new ArrayList<>();
 
